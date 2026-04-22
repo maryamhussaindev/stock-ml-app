@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predicting Weekly Stock Price Direction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-3xl">
+
+    <h1 class="text-2xl font-bold text-center mb-6">
+        Weekly Stock Prediction Using Decision Trees
+    </h1>
+
+    <form method="POST" class="flex gap-2 mb-6">
+        <input name="symbol"
+               placeholder="Enter symbol (e.g. TSLA or AAPL)"
+               class="border p-3 flex-1 rounded-lg">
+
+        <button class="bg-blue-500 text-white px-4 rounded-lg">
+            Run
+        </button>
+    </form>
+
+    {% if results %}
+
+        {% if results.error %}
+            <p class="text-red-500">{{ results.error }}</p>
+
+        {% else %}
+
+        <div class="mb-4">
+            <h2 class="font-semibold">Features Used:</h2>
+            <ul class="list-disc ml-6">
+                {% for f in results.features %}
+                    <li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="mb-4 p-4 bg-blue-100 rounded-lg text-center">
+            <h2 class="font-semibold text-lg">Next Week Prediction for {{ results.symbol }}</h2>
+            <p class="text-3xl font-bold {% if results.next_week_prediction == 'UP' %}text-green-600{% else %}text-red-600{% endif %}">
+                {{ results.next_week_prediction }}
+            </p>
+        </div>
+
+        <table class="w-full border text-center mb-4">
+            <tr class="bg-gray-200">
+                <th>Metric</th>
+                <th>Train</th>
+                <th>Test</th>
+            </tr>
+            <tr>
+                <td>Accuracy</td>
+                <td>{{ results.train_acc }}</td>
+                <td>{{ results.test_acc }}</td>
+            </tr>
+            <tr>
+                <td>F1 Score</td>
+                <td>{{ results.train_f1 }}</td>
+                <td>{{ results.test_f1 }}</td>
+            </tr>
+            <tr>
+                <td>Precision</td>
+                <td>{{ results.precision_train }}</td>
+                <td>{{ results.precision_test }}</td>
+            </tr>
+            <tr>
+                <td>Recall</td>
+                <td>{{ results.recall_train }}</td>
+                <td>{{ results.recall_test }}</td>
+            </tr>
+        </table>
+
+        {% if pdf_file %}
+        <div class="mb-4">
+            <a href="/outputs/{{ pdf_file }}" download class="text-blue-500 hover:underline">Download LaTeX Presentation (PDF)</a>
+        </div>
+        {% endif %}
+
+        <h2 class="font-semibold mb-2">Decision Tree</h2>
+        <img src="/outputs/{{ results.tree }}" class="rounded shadow">
+
+        {% endif %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>

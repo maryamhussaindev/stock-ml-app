@@ -1,0 +1,14 @@
+"__pycache__/
+*.pyc
+outputs/
+.DS_Store
+venv/
+.env
+*.pdf
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+tree*.png" | Set-Content -Path .gitignore -Encoding utf8
