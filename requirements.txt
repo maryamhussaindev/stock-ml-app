@@ -1,7 +1,7 @@
-flask
-yfinance
-pandas
-numpy
-scikit-learn
-matplotlib
-ta
+flask==3.1.3
+yfinance==0.2.38
+pandas==2.2.2
+scikit-learn==1.5.2
+ta==0.10.2
+matplotlib==3.10.0
+numpy==2.2.2
